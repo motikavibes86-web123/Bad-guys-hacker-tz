@@ -1,80 +1,288 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="sw" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello, Deno</title>
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Moranga-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Moranga-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Recursive_Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="https://demo-styles.deno.deno.net/styles.css">
-  <style>
-    img {
-      display: inline-block;
-      vertical-align: middle;
-    }
-  </style>
-</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAD GUYS - Elite Cybersecurity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"Fira Code"', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            black: '#050505',
+                            dark: '#0a0a0a',
+                            green: '#00ff88',
+                            glow: 'rgba(0, 255, 136, 0.5)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
-<body>
-    <main>
-      <section>
-        <a href="https://deno.com/deploy">
-        </a>
-      <h1>
-        <p>
-          Hello, Deno!
-        </p>
-      </h1>
-      <p>
-        This little example is being served by <a href="https://deno.com/">Deno</a>.
-        You can run it locally or in porduction on <a href="https://deno.com/deploy">Deno Deploy</a> or other hosting platforms.
-      </p>
-      <ul>
-        <li>Run it locally with<code>deno task dev</code></li>
-        <li>Deploy it to <a href="https://deno.com/deploy">Deno Deploy</a> via the CLI by running<code>deno deploy</code></li>
-        <li>Run it locally and share it publically by running <code>deno deploy --connected</code></li>
-      </ul>
+    <style>
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Grid Background */
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 136, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 136, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            perspective: 1000px;
+            transform-origin: center bottom;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(40px); }
+        }
+
+        /* Glitch Text Effect */
+        .glitch-wrapper {
+            position: relative;
+        }
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+        }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 red;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 blue;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 44px, 0); }
+            20% { clip: rect(85px, 9999px, 59px, 0); }
+            40% { clip: rect(14px, 9999px, 98px, 0); }
+            60% { clip: rect(78px, 9999px, 13px, 0); }
+            80% { clip: rect(32px, 9999px, 84px, 0); }
+            100% { clip: rect(98px, 9999px, 34px, 0); }
+        }
+
+        /* Cyber Card Hover */
+        .cyber-card {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            transition: all 0.4s ease;
+        }
+        .cyber-card:hover {
+            border-color: var(--tw-colors-cyber-green);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+            transform: translateY(-5px);
+        }
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 2px;
+            background: var(--tw-colors-cyber-green);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .cyber-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #00ff88; border-radius: 4px; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyber-green selection:text-black">
+
+    <div class="cyber-grid"></div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 top-0 border-b border-white/5 bg-cyber-black/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <span class="font-mono text-xl font-bold text-white">
+                        <span class="text-cyber-green">root@</span>badguys<span class="animate-pulse">_</span>
+                    </span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-300 hover:text-cyber-green px-3 py-2 rounded-md text-sm font-mono transition-colors">./Home</a>
+                        <a href="#team" class="text-cyber-green border-b border-cyber-green px-3 py-2 rounded-md text-sm font-mono transition-colors">./Team</a>
+                        <a href="#services" class="text-gray-300 hover:text-cyber-green px-3 py-2 rounded-md text-sm font-mono transition-colors">./Services</a>
+                        <a href="#contact" class="bg-cyber-green/10 text-cyber-green border border-cyber-green hover:bg-cyber-green hover:text-black px-4 py-2 rounded-md text-sm font-mono transition-all">./Connect</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyber-green/30 bg-cyber-green/5 text-cyber-green font-mono text-xs mb-8">
+                    <span class="w-2 h-2 rounded-full bg-cyber-green animate-pulse"></span>
+                    SYSTEM ONLINE. NETWORK SECURED.
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 glitch-wrapper">
+                    <span class="glitch-text text-white" data-text="BAD GUYS HACKER">BAD GUYS HACKER</span>
+                </h1>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 font-mono">
+                    <span class="text-cyber-green">&gt;</span> Elite Cybersecurity Syndicate.<br>
+                    Sisi tunalinda mifumo kwa kufikiri kama washambuliaji. Tunajenga, tunadukua, na kuimarisha usalama wa kidijitali na kimechatroniki.
+                </p>
+                <div class="mt-10 flex justify-center gap-4">
+                    <a href="#team" class="bg-cyber-green text-black px-8 py-3 rounded font-mono font-bold hover:bg-green-400 hover:shadow-[0_0_20px_rgba(0,255,136,0.6)] transition-all">
+                        MEET THE SQUAD
+                    </a>
+                </div>
+            </div>
+        </div>
     </section>
-      <hr>
-    <section>
-      <h2>What's next?</h2>
-      <p>
-        You can clone this example and deploy it to Deno Deploy in just a few clicks
-        <a href="https://app.deno.com/new?clone=https://github.com/denoland/examples&path=hello-world"><img src="https://deno.com/button" alt="Deploy on Deno"/></a>
-      </p>
-      <ul>
-        <li>
-          <a href="https://docs.deno.com/examples">More examples in the Deno Docs</a>
-        </li>
-        <li>
-          <a href="https://deno.com/deploy">Deno Deploy Early Access</a>
-        </li>
-      </ul>
+
+    <!-- TEAM SECTION -->
+    <section id="team" class="py-20 relative z-10 bg-gradient-to-b from-transparent via-cyber-dark to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-mono font-bold text-white mb-4"><span class="text-cyber-green">#</span> THE_CORE_TEAM</h2>
+                <div class="w-24 h-1 bg-cyber-green mx-auto opacity-50"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- SALEHE: White Hat / Pentester -->
+                <div class="cyber-card rounded-xl p-6 relative group overflow-hidden">
+                    <div class="h-48 w-full rounded-lg overflow-hidden mb-6 relative">
+                        <div class="absolute inset-0 bg-cyber-green/20 group-hover:bg-transparent transition-colors z-10 mix-blend-overlay"></div>
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=80" alt="Salehe White Hacker" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110">
+                    </div>
+                    <div class="absolute top-4 right-4 bg-black/80 px-2 py-1 rounded text-xs font-mono text-cyber-green border border-cyber-green/30 z-20">LEAD</div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Salehe</h3>
+                    <p class="text-cyber-green font-mono text-sm mb-4">&gt; White Hacker & Pentester</p>
+                    <p class="text-gray-400 text-sm">Mtaalam wa kujaribu uimara wa mifumo (Penetration Testing). Anatafuta madhaifu kabla ya wahalifu hawajaipata na kutoa suluhisho thabiti la kiusalama.</p>
+                </div>
+
+                <!-- LUMINNEXA: Mechatronics -->
+                <div class="cyber-card rounded-xl p-6 relative group overflow-hidden">
+                    <div class="h-48 w-full rounded-lg overflow-hidden mb-6 relative">
+                        <div class="absolute inset-0 bg-cyber-green/20 group-hover:bg-transparent transition-colors z-10 mix-blend-overlay"></div>
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80" alt="Luminnexa Mechatronics" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110">
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Luminnexa</h3>
+                    <p class="text-cyber-green font-mono text-sm mb-4">&gt; Mechatronics Engineer</p>
+                    <p class="text-gray-400 text-sm">Mhandisi wa Hardware na Mechatronics. Anajenga mifumo inayoingiliana na vifaa halisi (robots, IoT) na kuhakikisha usalama kuanzia kwenye saketi hadi kwenye mtandao.</p>
+                </div>
+
+                <!-- SILA: Bot Developer -->
+                <div class="cyber-card rounded-xl p-6 relative group overflow-hidden">
+                    <div class="h-48 w-full rounded-lg overflow-hidden mb-6 relative">
+                        <div class="absolute inset-0 bg-cyber-green/20 group-hover:bg-transparent transition-colors z-10 mix-blend-overlay"></div>
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=500&q=80" alt="Sila Bot Developer" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110">
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Sila</h3>
+                    <p class="text-cyber-green font-mono text-sm mb-4">&gt; Bot Architect & AI</p>
+                    <p class="text-gray-400 text-sm">Mbunifu mkuu wa Mabot na mifumo ya kujiendesha (Automation). Anaunda skripti na AI bots zinazofanya kazi za kiuchunguzi na ulinzi mtandaoni kwa spidi ya mwanga.</p>
+                </div>
+
+                <!-- JAMALI: Ethical Hacker -->
+                <div class="cyber-card rounded-xl p-6 relative group overflow-hidden">
+                    <div class="h-48 w-full rounded-lg overflow-hidden mb-6 relative">
+                        <div class="absolute inset-0 bg-cyber-green/20 group-hover:bg-transparent transition-colors z-10 mix-blend-overlay"></div>
+                        <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&w=500&q=80" alt="Jamali Ethical Hacker" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110">
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Jamali</h3>
+                    <p class="text-cyber-green font-mono text-sm mb-4">&gt; Senior Ethical Hacker</p>
+                    <p class="text-gray-400 text-sm">Mdukuzi wa maadili (Ethical Hacker) aliyeidhinishwa. Analinda data za makampuni dhidi ya mashambulizi na kufanya tathmini ya kina ya usalama wa mtandao.</p>
+                </div>
+
+                <!-- ANSELIMO: Hacker -->
+                <div class="cyber-card rounded-xl p-6 relative group overflow-hidden md:col-span-2 lg:col-span-1">
+                    <div class="h-48 w-full rounded-lg overflow-hidden mb-6 relative">
+                        <div class="absolute inset-0 bg-cyber-green/20 group-hover:bg-transparent transition-colors z-10 mix-blend-overlay"></div>
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=500&q=80" alt="Anselimo Hacker" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110">
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-1">Anselimo</h3>
+                    <p class="text-cyber-green font-mono text-sm mb-4">&gt; System Hacker / Analyst</p>
+                    <p class="text-gray-400 text-sm">Mtaalam wa kuchambua na kuvunja vizuizi vya mifumo iliyojificha. Akiwa kwenye keyboard, hakuna firewall inayoweza kumzuia kupata taarifa muhimu za kiusalama.</p>
+                </div>
+
+            </div>
+        </div>
     </section>
-    </main>
-    <hr>
-    <footer>
-      <section>
-      <ul class="flex-btwn">
-        <li>
-          <a href="https://deno.com">BlueSky</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Twitter</a>
-        </li>
-        <li>
-          <a href="https://deno.com">YouTube</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Newsletter</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Deno</a>
-        </li>
-      </ul>
-      </section>
+
+    <!-- FOOTER / TERMINAL -->
+    <footer class="border-t border-white/10 bg-[#020202] py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <span class="font-mono text-2xl font-bold text-white block mb-4">
+                        <span class="text-cyber-green">root@</span>badguys<span class="animate-pulse">_</span>
+                    </span>
+                    <p class="text-gray-500 text-sm mb-4">
+                        Bad Guys Hacker Syndicate. Tunatumia maarifa yetu kulinda ulimwengu wa kidijitali. Hatufanyi uhalifu, sisi ni ulinzi wenyewe.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-500 hover:text-cyber-green transition-colors"><i class="fab fa-github text-xl"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-cyber-green transition-colors"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-cyber-green transition-colors"><i class="fab fa-discord text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Terminal Window -->
+                <div class="bg-[#0a0a0a] border border-white/10 rounded-lg p-4 font-mono text-xs text-gray-400 h-40 overflow-hidden relative shadow-lg">
+                    <div class="flex gap-2 mb-3 border-b border-white/10 pb-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="text-cyber-green">badguys@server:~$ ./status</div>
+                    <div class="mt-1">All systems operational...</div>
+                    <div class="mt-1">Firewall: <span class="text-green-500">ACTIVE</span></div>
+                    <div class="mt-1">Nodes connected: 5</div>
+                    <div class="mt-1 animate-pulse text-cyber-green">_</div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/5 mt-12 pt-8 text-center text-gray-600 text-sm font-mono">
+                &copy; 2024 BAD GUYS HACKER. All Rights Reserved.
+            </div>
+        </div>
     </footer>
+
 </body>
-</html>
+  </html>
